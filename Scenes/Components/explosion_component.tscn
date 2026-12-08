@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://es7ph7dwqgjw"]
+
+[ext_resource type="Script" uid="uid://dk86gte71n2du" path="res://Components/Bullets/ExplosionComponent.cs" id="1_r6yf2"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_impact"]
+radius = 0.25672272
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_blast"]
+radius = 3.0
+
+[node name="ExplosionComponent" type="Area3D" unique_id=457919355 node_paths=PackedStringArray("blastArea")]
+collision_layer = 0
+script = ExtResource("1_r6yf2")
+blastArea = NodePath("BlastArea")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_impact")
+
+[node name="BlastArea" type="Area3D" parent="."]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlastArea"]
+shape = SubResource("SphereShape3D_blast")

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d1sasngalonhr"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3vbsa"]
+
+[node name="Blueprint" type="Node3D" unique_id=27107425]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=676139502]
+mesh = SubResource("CapsuleMesh_3vbsa")

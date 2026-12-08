@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b7178hu2ygb3b"]
+
+[ext_resource type="Script" uid="uid://cvbjr0qp6onxf" path="res://Components/HealthComponent.cs" id="1_kyqiw"]
+[ext_resource type="Script" uid="uid://chj4ti62x6wyb" path="res://Components/ControllerComponent.cs" id="2_gntrk"]
+[ext_resource type="PackedScene" uid="uid://d1sasngalonhr" path="res://Scenes/blueprint.tscn" id="3_dewec"]
+[ext_resource type="PackedScene" uid="uid://8wabithchcan" path="res://Scenes/bullet.tscn" id="3_gntrk"]
+[ext_resource type="PackedScene" uid="uid://bd565p1g5c5d7" path="res://Scenes/Tower1.tscn" id="5_5ixxa"]
+[ext_resource type="PackedScene" path="res://Scenes/Tower2.tscn" id="6_tower2"]
+[ext_resource type="PackedScene" path="res://Scenes/Tower3.tscn" id="7_tower3"]
+[ext_resource type="PackedScene" path="res://Scenes/Tower4.tscn" id="8_tower4"]
+[ext_resource type="PackedScene" path="res://Scenes/EnemyTower.tscn" id="9_enemy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vbsa"]
+height = 1.90625
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lq7po"]
+
+[node name="Player" type="CharacterBody3D" unique_id=84826365 groups=["ally"]]
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1402744380]
+script = ExtResource("1_kyqiw")
+metadata/_custom_type_script = "uid://cvbjr0qp6onxf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1633079972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.046875, 0)
+shape = SubResource("CapsuleShape3D_3vbsa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1349451220]
+mesh = SubResource("CapsuleMesh_lq7po")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=504921716]
+transform = Transform3D(1, 0, 0, 0, 0.65152806, 0.7586246, 0, -0.7586246, 0.65152806, 0, 11.415157, 9.108384)
+
+[node name="ControllerComponent" type="Node" parent="." unique_id=1044828901 node_paths=PackedStringArray("PlayerCamera")]
+script = ExtResource("2_gntrk")
+PlayerCamera = NodePath("../Camera3D")
+Blueprint = ExtResource("3_dewec")
+BulletScene = ExtResource("3_gntrk")
+tower1Scene = ExtResource("5_5ixxa")
+tower2Scene = ExtResource("6_tower2")
+tower3Scene = ExtResource("7_tower3")
+tower4Scene = ExtResource("8_tower4")
+enemyScene = ExtResource("9_enemy")

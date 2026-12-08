@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Components/Bullets/Bullet.cs" id="1_bullet"]
+[ext_resource type="PackedScene" path="res://Scenes/Components/chain_lightning_component.tscn" id="2_chain"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bullet"]
+albedo_color = Color(0.7, 0.45, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_bullet"]
+material = SubResource("StandardMaterial3D_bullet")
+radius = 0.23
+height = 0.46
+
+[node name="ChainLightningBullet" type="Node3D" node_paths=PackedStringArray("damagingComponent")]
+script = ExtResource("1_bullet")
+damagingComponent = NodePath("ChainLightningComponent")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_bullet")
+
+[node name="ChainLightningComponent" parent="." instance=ExtResource("2_chain")]
+DamageAmount = 10.0

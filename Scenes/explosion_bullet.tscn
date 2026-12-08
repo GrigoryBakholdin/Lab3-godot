@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Components/Bullets/Bullet.cs" id="1_bullet"]
+[ext_resource type="PackedScene" path="res://Scenes/Components/explosion_component.tscn" id="2_explosion"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bullet"]
+albedo_color = Color(1, 0.45, 0.1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_bullet"]
+material = SubResource("StandardMaterial3D_bullet")
+radius = 0.23
+height = 0.46
+
+[node name="ExplosionBullet" type="Node3D" node_paths=PackedStringArray("damagingComponent")]
+script = ExtResource("1_bullet")
+damagingComponent = NodePath("ExplosionComponent")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_bullet")
+
+[node name="ExplosionComponent" parent="." instance=ExtResource("2_explosion")]
+DamageAmount = 10.0

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://kyqdsyn5tp3a"]
+
+[ext_resource type="Script" uid="uid://tbriivmxpcqk" path="res://Components/Bullets/ChainLightningComponent.cs" id="1_lab7y"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_impact"]
+radius = 0.25672272
+
+[node name="ChainLightningComponent" type="Area3D" unique_id=2053367738]
+collision_layer = 0
+script = ExtResource("1_lab7y")
+metadata/_custom_type_script = "uid://tbriivmxpcqk"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_impact")

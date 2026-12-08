@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://qt81rv8d5rvv"]
+
+[ext_resource type="Script" uid="uid://dk86gte71n2du" path="res://Components/Bullets/ExplosionComponent.cs" id="1_1k28a"]
+
+[node name="Node3D" type="Area3D" unique_id=1061372886]
+script = ExtResource("1_1k28a")
+metadata/_custom_type_script = "uid://dk86gte71n2du"

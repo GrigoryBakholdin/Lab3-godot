@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://8wabithchcan"]
+
+[ext_resource type="Script" uid="uid://cx0varudld6m4" path="res://Components/Bullets/Bullet.cs" id="1_xjght"]
+[ext_resource type="Script" uid="uid://cvuvl3oilugke" path="res://Components/DamagingComponent.cs" id="2_oduel"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_3vbsa"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3vbsa"]
+radius = 0.25672272
+
+[node name="Bullet" type="Node3D" unique_id=2052127031 node_paths=PackedStringArray("damagingComponent")]
+script = ExtResource("1_xjght")
+damagingComponent = NodePath("DamagingComponent")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1975204562]
+transform = Transform3D(0.45770717, 0, 0, 0, 0.48879752, 0, 0, 0, 0.4572412, 0, 0, 0)
+mesh = SubResource("SphereMesh_3vbsa")
+
+[node name="DamagingComponent" type="Area3D" parent="." unique_id=1637302757]
+script = ExtResource("2_oduel")
+DamageAmount = 10.0
+metadata/_custom_type_script = "uid://cvuvl3oilugke"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamagingComponent" unique_id=44198194]
+shape = SubResource("SphereShape3D_3vbsa")

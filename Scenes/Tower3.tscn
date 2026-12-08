@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b1pbiv1sbuef5"]
+
+[ext_resource type="Script" uid="uid://cvbjr0qp6onxf" path="res://Components/HealthComponent.cs" id="1_ohnnq"]
+[ext_resource type="Script" uid="uid://dw65x25tj0h3" path="res://Components/VisibilityComponent.cs" id="2_4bs5x"]
+[ext_resource type="Script" uid="uid://qmo104s2f688" path="res://Components/ShootComponent.cs" id="3_4m25e"]
+[ext_resource type="PackedScene" path="res://Scenes/freeze_bullet.tscn" id="4_14i8c"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vbsa"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3vbsa"]
+radius = 28.560036
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6scv"]
+albedo_color = Color(0.55982566, 0.9749109, 0.5387311, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tower"]
+material = SubResource("StandardMaterial3D_k6scv")
+top_radius = 0.18
+bottom_radius = 0.5
+height = 2.0
+radial_segments = 5
+
+[node name="Tower3" type="CharacterBody3D" unique_id=877761152 groups=["ally"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1942261596]
+shape = SubResource("CapsuleShape3D_3vbsa")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=532401034]
+script = ExtResource("1_ohnnq")
+metadata/_custom_type_script = "uid://cvbjr0qp6onxf"
+
+[node name="VisibilityComponent" type="Area3D" parent="." unique_id=916705683]
+script = ExtResource("2_4bs5x")
+metadata/_custom_type_script = "uid://dw65x25tj0h3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibilityComponent" unique_id=129695758]
+shape = SubResource("SphereShape3D_3vbsa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=157998269]
+mesh = SubResource("CylinderMesh_tower")
+
+[node name="ShootComponent" type="Node" parent="." unique_id=270873065 node_paths=PackedStringArray("visibilityComponent")]
+script = ExtResource("3_4m25e")
+visibilityComponent = NodePath("../VisibilityComponent")
+BulletScane = ExtResource("4_14i8c")
+ShootingCooldown = 0.5
+metadata/_custom_type_script = "uid://qmo104s2f688"

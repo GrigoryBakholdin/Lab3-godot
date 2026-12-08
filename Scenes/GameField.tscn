@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://18wuh36as58j"]
+
+[ext_resource type="PackedScene" uid="uid://bd565p1g5c5d7" path="res://Scenes/Tower1.tscn" id="1_0tirt"]
+[ext_resource type="PackedScene" uid="uid://sgqpf4q6bea" path="res://Scenes/EnemyTower.tscn" id="2_7x21m"]
+[ext_resource type="PackedScene" uid="uid://b7178hu2ygb3b" path="res://Scenes/Player.tscn" id="3_7x21m"]
+[ext_resource type="PackedScene" path="res://Scenes/Core.tscn" id="4_core"]
+[ext_resource type="Script" path="res://Components/GameManager.cs" id="5_manager"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_buqqs"]
+
+[sub_resource type="Sky" id="Sky_7x21m"]
+sky_material = SubResource("ProceduralSkyMaterial_buqqs")
+
+[sub_resource type="Environment" id="Environment_3vbsa"]
+background_mode = 2
+background_energy_multiplier = 2.44
+sky = SubResource("Sky_7x21m")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wuq0o"]
+size = Vector3(37.297623, 1, 32.387474)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3vbsa"]
+
+[node name="World" type="Node3D" unique_id=985561469 node_paths=PackedStringArray("_coreHealth", "_gameOverScreen")]
+script = ExtResource("5_manager")
+_coreHealth = NodePath("Core/HealthComponent")
+_gameOverScreen = NodePath("GameOverScreen")
+
+[node name="Core" parent="." instance=ExtResource("4_core")]
+position = Vector3(0, 0, -3)
+
+[node name="GameOverScreen" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Backdrop" type="ColorRect" parent="GameOverScreen"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+
+[node name="Message" type="Label" parent="GameOverScreen"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 36
+text = "Ядро уничтожено. Игра окончена."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1885849200]
+environment = SubResource("Environment_3vbsa")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=211391496]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1246394970]
+transform = Transform3D(1, 0, 0, 0, 0.163, 0, 0, 0, 1.468, 0, 0, 0.12201786)
+shape = SubResource("BoxShape3D_wuq0o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=153992579]
+transform = Transform3D(18.089973, 0, 0, 0, 1.042718, 0, 0, 0, 23.798555, 0, -1.0018117, 0)
+mesh = SubResource("PlaneMesh_3vbsa")
+
+[node name="EnemyTower" parent="." unique_id=551655324 instance=ExtResource("2_7x21m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.127, 0, -6.291)
+
+[node name="Tower2" parent="." unique_id=1656460369 instance=ExtResource("1_0tirt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.948, 0, 1.18)
+
+[node name="EnemyTower5" parent="." unique_id=515326052 instance=ExtResource("2_7x21m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.435, 0, 13.357)
+
+[node name="Player" parent="." unique_id=84826365 instance=ExtResource("3_7x21m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.184, 0.1587925, 0)
+
+[node name="EnemyTower2" parent="." unique_id=1592001641 instance=ExtResource("2_7x21m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.657973, 0, 0.33109093)
